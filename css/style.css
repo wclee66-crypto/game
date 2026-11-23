@@ -1810,6 +1810,7 @@ html[data-mode="play"] .ytban { --yb-1: #2E47C9; --yb-2: #16225E; --yb-ink: #101
   }
 
   /* ---- 색칠 도안 ---- */
+  .ps-sheet--cl { padding-block-start: 1.5mm; }
   .ps-cl {
     display: block; margin: 0 auto 4mm;
     width: 168mm; height: 168mm;

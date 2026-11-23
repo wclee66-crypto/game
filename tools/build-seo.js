@@ -179,12 +179,12 @@ var COPY = {
     packsTitle: '묶음 문제지 (PDF)',
     packsLead: '여러 게임을 한 파일에 모았습니다. 정답은 모두 맨 뒤에 있습니다.',
     packs: {
-      xmas: ['크리스마스·겨울 활동지', '크리스마스·겨울 낱말찾기, 트리·선물 상자·눈사람 색칠, 미로, 스도쿠'],
+      xmas: ['크리스마스·겨울 활동지', '크리스마스·겨울 낱말찾기, 트리·선물 상자·눈사람·리스·종 색칠, 미로, 스도쿠'],
       d30e: ['30일 두뇌 훈련 문제지 (쉬움)', '하루 한 장씩 30일 · 맨 앞에 30칸 체크표'],
       d30n: ['30일 두뇌 훈련 문제지 (보통)', '하루 한 장씩 30일 · 맨 앞에 30칸 체크표']
     },
     xmasTitle: '크리스마스·겨울 어르신 활동지 — 무료 인쇄 PDF',
-    xmasLead: '크리스마스와 겨울을 주제로 한 낱말찾기, 크리스마스트리·선물 상자·눈사람 색칠 공부, 미로와 스도쿠를 ' +
+    xmasLead: '크리스마스와 겨울을 주제로 한 낱말찾기, 크리스마스트리·선물 상자·눈사람·리스·종 색칠 공부, 미로와 스도쿠를 ' +
               '한 파일에 모았습니다. 요양원·주간보호센터의 연말 활동이나 가족과 함께하는 시간에 그대로 쓰실 수 있습니다.',
     d30Title: '30일 두뇌 훈련 문제지 — 하루 한 장, 무료 인쇄 PDF',
     d30Lead: '하루에 한 장씩 30일 동안 풀 수 있도록 스도쿠·숫자 계산·미로·낱말찾기·색칠 공부 등 여러 게임을 골고루 섞었습니다. ' +
@@ -272,12 +272,12 @@ var COPY = {
     packsTitle: 'Activity packs (PDF)',
     packsLead: 'Several puzzles gathered in one file. All the answers are at the back.',
     packs: {
-      xmas: ['Christmas & Winter Activity Pack', 'Christmas and winter word searches, colour-by-number Christmas tree, gift box and snowman, a maze and sudoku'],
+      xmas: ['Christmas & Winter Activity Pack', 'Christmas and winter word searches, five colour-by-number designs, a maze and sudoku'],
       d30e: ['30-Day Brain Activity Pack (Easy)', 'One page a day for 30 days · a 30-day tick chart at the front'],
       d30n: ['30-Day Brain Activity Pack (Medium)', 'One page a day for 30 days · a 30-day tick chart at the front']
     },
     xmasTitle: 'Free Printable Christmas Activities for Seniors (PDF)',
-    xmasLead: 'Christmas and winter word searches, colour-by-number Christmas tree, gift box and snowman, plus a maze and sudoku — ' +
+    xmasLead: 'Christmas and winter word searches, five colour-by-number designs (tree, gift box, snowman, wreath and bells), plus a maze and sudoku — ' +
               'all in one free PDF. Ready to print for care homes, day centres, memory care or a family afternoon.',
     d30Title: '30-Day Brain Activity Pack — One Printable Page a Day (Free PDF)',
     d30Lead: 'Thirty days of puzzles, one page a day: sudoku, mental math, mazes, word search, colour by number and more, mixed so every day is different. ' +
@@ -363,12 +363,12 @@ var COPY = {
     packsTitle: 'まとめプリント (PDF)',
     packsLead: 'いくつものパズルを1つのファイルにまとめました。答えはすべて最後にあります。',
     packs: {
-      xmas: ['クリスマス・冬のプリント集', 'クリスマスツリー・プレゼント・雪だるまのぬり絵、迷路、ナンプレ、計算'],
+      xmas: ['クリスマス・冬のプリント集', 'ツリー・プレゼント・雪だるま・リース・ベルのぬり絵、迷路、ナンプレ、計算'],
       d30e: ['30日間 脳トレプリント (やさしい)', '1日1枚を30日 · 最初のページに30日チェック表'],
       d30n: ['30日間 脳トレプリント (ふつう)', '1日1枚を30日 · 最初のページに30日チェック表']
     },
     xmasTitle: 'クリスマス・冬の高齢者向けプリント — 無料 PDF',
-    xmasLead: 'クリスマスツリー・プレゼント・雪だるまのぬり絵、迷路、ナンプレ、計算を1つの無料 PDF にまとめました。' +
+    xmasLead: 'ツリー・プレゼント・雪だるま・リース・ベルのぬり絵、迷路、ナンプレ、計算を1つの無料 PDF にまとめました。' +
               '介護施設やデイサービスの年末レクリエーション、ご家族との時間にそのまま使えます。',
     d30Title: '30日間 脳トレプリント — 1日1枚、無料 PDF',
     d30Lead: '1日1枚ずつ30日間解けるように、ナンプレ・計算・迷路・ぬり絵などをまんべんなく混ぜました。' +

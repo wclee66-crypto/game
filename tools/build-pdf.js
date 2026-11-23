@@ -200,7 +200,7 @@ LANGS.forEach(function (lang) {
  *  - 크리스마스·겨울 묶음 — 영어권에서 11~12월에 가장 많이 찾는 활동지
  *  - 30일 묶음 — 하루 한 장씩 30일. 요양 기관·가족이 '하루 한 장씩 드리면 되는' 것을 찾는다.
  *    맨 앞에 30칸 체크표, 정답은 모두 맨 뒤.
- * 이것만 다시 만들려면  G=packs node tools/build-pdf.js
+ * 묶음만 만들려면 G=packs, 겨울 묶음만 만들려면 G=christmas 를 지정한다.
  * 파일 이름은 늘 같다 — 검색용 페이지(build-seo.js 의 PACKS)가 이 이름으로 찾는다.
  */
 var PACK_COPY = {
@@ -269,7 +269,7 @@ function writePdf(lang, name, title, inner) {
   }
 }
 
-if (!ONLY || ONLY === 'packs') LANGS.forEach(function (lang) {
+if (!ONLY || ONLY === 'packs' || ONLY === 'christmas') LANGS.forEach(function (lang) {
   var w = load(lang), C = PACK_COPY[lang];
   fs.mkdirSync(path.join(OUT, lang), { recursive: true });
   function sheet(id, o) {
@@ -296,9 +296,14 @@ if (!ONLY || ONLY === 'packs') LANGS.forEach(function (lang) {
   ];
   var xs = X.map(function (x) { return sheet(x[0], x[1]); }).filter(Boolean);
   if (lang !== 'ja') xs = xs.slice(0, 8);
+  xs.push(sheet('coloring', { level: 'step1', picId: 'christmas-wreath' }));
+  xs.push(sheet('coloring', { level: 'step1', picId: 'christmas-bells' }));
   var xTitle = C.xmas;
+  /* 한글·일본어 제목 글꼴의 윗부분이 앞 장 아래쪽에 보이지 않도록 띄운다. */
+  var winterInset = '<style>@media print{.ps-sheet:not(.ps-cover){padding-block-start:1.5mm}}</style>';
   writePdf(lang, 'christmas-winter-pack.pdf', xTitle,
-    packCover(C, xTitle, C.xmasSub, 0) + answersLast(xs.join('')));
+    winterInset + packCover(C, xTitle, C.xmasSub, 0) + answersLast(xs.join('')));
+  if (ONLY === 'christmas') return;
 
   /* ---- 30일 ---- */
   var POOL = ['sudoku', 'math', 'maze', 'wordsearch', 'spot', 'mathcross', 'coloring', 'shapecount',

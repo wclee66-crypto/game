@@ -261,7 +261,7 @@ window.Print = (function () {
       }).join('') + '</p>';
   }
 
-  function coloringSheet(pic, fills, noNumbers, title, tag) {
+  function coloringSheet(pic, fills, noNumbers, title, tag, answer) {
     /* 번호를 적는 것이 뜻이 있는가 — '마음대로 칠하기'로 만든 그림에는 번호가 없다 */
     var showNums = !noNumbers;
     var left = 0;
@@ -277,7 +277,7 @@ window.Print = (function () {
                    : T('칸마다 적힌 번호를 보고, 아래 색깔표대로 칠하세요.'))
       : (left ? T('남은 {n}칸은 번호대로 칠해 보세요.', { n: left }) : '');
 
-    return '<section class="ps-sheet ps-sheet--cl">' +
+    return '<section class="ps-sheet ps-sheet--cl' + (answer ? ' ps-sheet--ans' : '') + '">' +
       sheetHead(title, pic.name + (tag || ''), sub) +
       coloringSvg(pic, fills, showNums) +
       (left ? coloringLegend(pic) : '') +
@@ -291,7 +291,7 @@ window.Print = (function () {
       var no = o.count > 1 ? ' · ' + T('{n}번', { n: n + 1 }) : '';
       pages.push(coloringSheet(pic, null, false, T('색칠 공부'), no));
       if (o.answer) {
-        pages.push(coloringSheet(pic, pic.regions.map(function (r) { return r.c; }), false, T('완성 견본'), no));
+        pages.push(coloringSheet(pic, pic.regions.map(function (r) { return r.c; }), false, T('완성 견본'), no, true));
       }
     }
     return pages.join('');
@@ -346,7 +346,7 @@ window.Print = (function () {
         var ord = G.levelOrder || Object.keys(G.levels || {});
         lv = ord[Math.min(ord.length - 1, 2)];
       }
-      return SHEETS[id]({ level: lv, count: 1, answer: o.answer, picId: 'random' });
+      return SHEETS[id]({ level: lv, count: 1, answer: o.answer, picId: o.game === 'coloring' ? o.picId : 'random' });
     }).join('');
   }
 
@@ -355,7 +355,7 @@ window.Print = (function () {
     var ids = printable();
     if (!ids.length) { UI.toast(T('지금 언어로 인쇄할 수 있는 게임이 없습니다.')); return; }
 
-    var pick = { game: 'mixed', level: 'easy', count: 4, answer: false };
+    var pick = { game: 'mixed', level: 'easy', count: 4, answer: false, picId: 'random' };
     var LV = [
       ['step1', T('1단계')], ['step2', T('2단계')], ['easy', T('3단계')],
       ['normal', T('4단계')], ['hard', T('5단계')]
@@ -364,6 +364,9 @@ window.Print = (function () {
     var GM = [['mixed', T('섞어서')]].concat(ids.map(function (id) {
       return [id, window.Games[id].name];
     }));
+    var seasonal = [['random', T('아무거나')]].concat(PICTURES.list.filter(function (p) {
+      return p.seasonal;
+    }).map(function (p) { return [p.id, p.name]; }));
 
     var body =
       '<p class="modal__msg">' +
@@ -373,6 +376,8 @@ window.Print = (function () {
       '<div class="settings">' +
         ('<div class="set set--stack"><span class="set__lbl">' + T('무엇을') + '</span>') + seg('mxGame', GM, pick.game) +
           '<span class="set__hint" id="mxHint">' + T('“섞어서”는 한 장에 한 종목씩 돌아가며 나옵니다.') + '</span></div>' +
+        '<div class="set set--stack" id="mxColoring" hidden><span class="set__lbl">' + T('크리스마스 도안') + '</span>' +
+          seg('mxPic', seasonal, pick.picId) + '</div>' +
         ('<div class="set set--stack"><span class="set__lbl">' + T('난이도') + '</span>') + seg('mxLevel', LV, pick.level) + '</div>' +
         ('<div class="set set--stack"><span class="set__lbl">' + T('장수') + '</span>') +
           seg('mxCount', [['2', T('2장')], ['4', T('4장')], ['6', T('6장')], ['10', T('10장')]], '4') + '</div>' +
@@ -403,11 +408,14 @@ window.Print = (function () {
     }
     bind('mxGame', function (v) {
       pick.game = v;
+      m.card.querySelector('#mxColoring').hidden = v !== 'coloring';
       var h = m.card.querySelector('#mxHint');
       if (h) h.textContent = (v === 'mixed')
         ? T('“섞어서”는 한 장에 한 종목씩 돌아가며 나옵니다.')
-        : T('{name}만 장수만큼 인쇄합니다. 문제는 장마다 다릅니다.', { name: window.Games[v].name });
+        : v === 'coloring' ? T('도안을 고르거나 “아무거나”로 뽑아 보세요.')
+          : T('{name}만 장수만큼 인쇄합니다. 문제는 장마다 다릅니다.', { name: window.Games[v].name });
     });
+    bind('mxPic', function (v) { pick.picId = v; });
     bind('mxLevel', function (v) { pick.level = v; });
     bind('mxCount', function (v) { pick.count = +v; });
     bind('mxAns', function (v) { pick.answer = (v === 'yes'); });

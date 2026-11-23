@@ -5,6 +5,10 @@
  * {n} {a} 같은 자리에는 숫자나 이름이 들어갑니다. 그대로 두어야 합니다.
  */
 window.I18N.dict.en = {
+  '크리스마스 리스': 'Christmas Wreath',
+  '크리스마스 종': 'Christmas Bells',
+  '크리스마스 도안': 'Christmas colouring sheets',
+  '도안을 고르거나 “아무거나”로 뽑아 보세요.': 'Choose a design or select “Any” for a random sheet.',
   '그림판을 기억한 뒤 바뀐 자리를 찾아 보세요.': 'Memorize the board, then find the tiles that changed.',
   '그림 {n}개 · {s}초 동안 보기': '{n} pictures · {s} seconds to look',
   '바뀐 자리 {n}곳': 'Changes to find: {n}',

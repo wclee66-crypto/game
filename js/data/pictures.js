@@ -1711,6 +1711,52 @@ window.PICTURES = (function () {
     return { regions: out, strokes: [] };
   }
 
+  /* 큰 원형 장식 — 낮은 단계는 넓은 띠, 높은 단계는 열매를 더한다. */
+  function christmasWreath(ctx, d) {
+    var out = [reg(rect(3, 3, 97, 97), ctx.pref([8, 3]), [11, 11])];
+    var parts = [4, 6, 8, 10, 12][d - 1];
+    var ribbon = ctx.pref([1]);
+    function edge() { return 36; }
+    out.push(reg(circlePath(50, 55, 19.08), ctx.pref([8, 3]), [50, 55]));
+    for (var i = 0; i < parts; i++) {
+      var start = i * 360 / parts, end = (i + 1) * 360 / parts;
+      out.push(reg(slice(50, 55, edge, .53, 1, start, end),
+        i % 2 ? ctx.pref([3, 4]) : ctx.pref([4]), slicePt(50, 55, edge, .53, 1, start, end)));
+    }
+    var berries = [0, 2, 4, 6, 8][d - 1];
+    for (var j = 0; j < berries; j++) {
+      var angle = (j + .5 + ctx.ri(3) / 8) * 360 / berries;
+      var pt = polar(50, 55, 32, angle);
+      out.push(reg(circlePath(pt[0], pt[1], 2.9), ribbon, pt));
+    }
+    out.push(reg('M47 16 Q37 6 30 10 Q24 14 29 22 Q34 27 47 20 Z', ribbon, [34, 16]));
+    out.push(reg('M53 16 Q63 6 70 10 Q76 14 71 22 Q66 27 53 20 Z', ribbon, [66, 16]));
+    out.push(reg(circlePath(50, 18, 4.5), ctx.pref([2]), [50, 18]));
+    return { regions: out, strokes: [] };
+  }
+
+  /* 크리스마스 종 — 몸통과 아래 테두리를 나눠 번호가 선에 걸리지 않게 한다. */
+  function christmasBells(ctx, d) {
+    var out = [reg(rect(3, 3, 97, 97), ctx.pref([8, 3]), [11, 11])];
+    var ribbon = ctx.pref([1]), rim = ctx.pref([5, 1]);
+    [29, 71].forEach(function (x, i) {
+      out.push(reg(circlePath(x, 74, 5), ctx.pref([2]), [x, 75]));
+      out.push(reg('M' + (x - 17) + ' 64 C' + (x - 11) + ' 58 ' + (x - 12) + ' 50 ' + (x - 10) + ' 42 ' +
+        'Q' + x + ' 24 ' + (x + 10) + ' 42 C' + (x + 12) + ' 50 ' + (x + 11) + ' 58 ' + (x + 17) + ' 64 Z',
+        i && d >= 3 ? ctx.pref([5, 2]) : ctx.pref([2]), [x, 46]));
+      out.push(reg('M' + (x - 17) + ' 64 H' + (x + 17) + ' Q' + (x + 21) + ' 68 ' +
+        (x + 17) + ' 72 H' + (x - 17) + ' Q' + (x - 21) + ' 68 ' + (x - 17) + ' 64 Z', rim, [x, 68]));
+      if (d >= 2) out.push(reg(starPath(x, 56, 4, .48, 5, 0), ctx.pref([4, 3]), [x, 56]));
+      if (d >= 3) out.push(reg(starPath(x, 87, 5, .48, 5, 0), ctx.pref([6, 1]), [x, 87]));
+      if (d >= 4) out.push(reg(circlePath(x + (i ? 16 : -16), 35, 3.5), ctx.pref([7, 2]), [x + (i ? 16 : -16), 35]));
+      if (d >= 5) out.push(reg(circlePath(x + (i ? 14 : -14), 82, 3.2), ctx.pref([4]), [x + (i ? 14 : -14), 82]));
+    });
+    out.push(reg('M46 21 Q33 8 24 14 Q18 22 29 28 Q38 31 46 25 Z', ribbon, [32, 21]));
+    out.push(reg('M54 21 Q67 8 76 14 Q82 22 71 28 Q62 31 54 25 Z', ribbon, [68, 21]));
+    out.push(reg(circlePath(50, 23, 5.2), ctx.pref([2]), [50, 23]));
+    return { regions: out, strokes: ['M29 28 V33', 'M71 28 V33'] };
+  }
+
   var LIST = [
     { id: 'mandala',   name: T('고운 무늬'), make: mandala },
     { id: 'patchwork', name: T('조각보'),    make: patchwork },
@@ -1727,7 +1773,7 @@ window.PICTURES = (function () {
     { id: 'teacup',     name: T('찻잔'),      make: teacup },
     { id: 'melon',      name: T('수박'),      make: melon },
     { id: 'night',      name: T('밤하늘'),    make: night },
-    { id: 'snowman',    name: T('눈사람'),    make: snowman },
+    { id: 'snowman',    name: T('눈사람'),    make: snowman, seasonal: true },
     { id: 'kite',       name: T('연'),        make: kite },
     { id: 'jar',        name: T('항아리'),    make: jar },
     { id: 'handfan',    name: T('부채'),      make: handfan },
@@ -1736,8 +1782,10 @@ window.PICTURES = (function () {
     { id: 'grape',      name: T('포도'),      make: grape },
     { id: 'lighthouse', name: T('등대'),      make: lighthouse },
     { id: 'rainbow',    name: T('무지개'),    make: rainbow },
-    { id: 'xtree',      name: T('크리스마스트리'), make: xtree },
-    { id: 'gift',       name: T('선물 상자'), make: gift }
+    { id: 'xtree',      name: T('크리스마스트리'), make: xtree, seasonal: true },
+    { id: 'gift',       name: T('선물 상자'), make: gift, seasonal: true },
+    { id: 'christmas-wreath', name: T('크리스마스 리스'), make: christmasWreath, seasonal: true },
+    { id: 'christmas-bells',  name: T('크리스마스 종'), make: christmasBells, seasonal: true }
   ];
 
   /* ================= 만들기 ================= */
