@@ -23,7 +23,7 @@
   color: var(--accent); text-decoration: none;
   font-size: 1.15rem; font-weight: 800; letter-spacing: -.03em;
 }
-.doc__brand svg { width: 2rem; height: 2rem; }
+.doc__brand svg { color: var(--brand-green); width: 2rem; height: 2rem; }
 .doc__brand span { color: var(--ink); }
 .doc__lang {
   font-size: .82rem; font-weight: 700; color: var(--accent-d);

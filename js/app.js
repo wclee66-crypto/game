@@ -1,7 +1,7 @@
 /* 새록 — 화면 전환과 홈·기록 화면 */
 window.App = (function () {
 
-  var APP_VERSION = 'v118';
+  var APP_VERSION = 'v119';
 
   /* 게임 목록은 index.html 에서 불러온 순서 그대로 저절로 만들어진다.
    * 새 게임을 넣을 때 여기에 이름을 적을 필요가 없다 —
@@ -20,7 +20,7 @@ window.App = (function () {
      2026-11-09 에는 버전이 바뀔 때마다 대문을 다시 보였는데, 고칠 때마다 버전이 오르니
      매일 오시는 어르신이 날마다 고르기 화면을 만나 헷갈리셨다. 2026-11-13 에 떼어 냈다 (사용자가 정함).
      예전 방식으로 한 번이라도 고르신 분(entryVersion 이 있는 분)은 이미 고르신 것으로 친다. */
-  var ENTRY_ROUND = 1;
+  var ENTRY_ROUND = 2;
 
   /* ================= 입구 둘 =================
    * 'care' 인지 훈련 — 처음부터 있던 새록. 어르신·보호자를 위한 곳이다.
@@ -297,13 +297,18 @@ window.App = (function () {
     /* 이 홈페이지의 본래 목적은 인지 훈련이므로 위에 크게, 두뇌 게임은 아래에 작게 둔다 */
     view.innerHTML =
       '<section class="door">' +
-        '<h2 class="door__h">' + T('어떤 두뇌 훈련을 찾으세요?') + '</h2>' +
+        '<h2 class="door__h">' + T('무엇을 해 볼까요?') + '</h2>' +
         '<p class="door__lead">' + T('게임은 모두 무료이고, 가입하지 않아도 됩니다.') + '</p>' +
         '<div class="door__list">' +
-          door('care', T('어르신 · 보호자 · 요양 기관'), T('인지 훈련'),
+          door('care', T('어르신 · 보호자 · 요양 기관'), T('어르신 인지 훈련'),
             T('큰 글씨로 편하게 보세요. 쉬운 단계부터 시작하거나 종이 문제지를 골라 보세요.'),
             T('인지 훈련 하기')) +
-          door('play', T('누구나'), T('두뇌 게임'),
+          '<a class="doorcard doorcard--play doorcard--paper" href="' + (I18N.get() === 'ko' ? '' : '/' + I18N.get()) + '/print/">' +
+            '<span class="doorcard__main"><span class="doorcard__art" aria-hidden="true">A4</span><span class="doorcard__text">' +
+            '<span class="doorcard__name">' + T('무료 A4 활동지') + '</span><span class="doorcard__desc">' +
+            T('새 문제를 만들거나 준비된 PDF를 골라 인쇄하세요.') + '</span></span></span>' +
+            '<span class="doorcard__go">' + T('활동지 보기') + ' →</span></a>' +
+          door('play', T('누구나'), T('일반 두뇌 게임'),
             T('스도쿠·계산 퍼즐·미로 같은 퍼즐을 매일 10분씩. 날마다 바뀌는 오늘의 도전이 기다립니다.'),
             T('두뇌 게임 하기')) +
         '</div>' +

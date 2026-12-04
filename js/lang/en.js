@@ -5,6 +5,12 @@
  * {n} {a} 같은 자리에는 숫자나 이름이 들어갑니다. 그대로 두어야 합니다.
  */
 window.I18N.dict.en = {
+  '무엇을 해 볼까요?': 'What would you like to do?',
+  '어르신 인지 훈련': 'Cognitive activities for seniors',
+  '무료 A4 활동지': 'Free A4 worksheets',
+  '새 문제를 만들거나 준비된 PDF를 골라 인쇄하세요.': 'Create new puzzles or choose a PDF to print.',
+  '활동지 보기': 'Browse worksheets',
+  '일반 두뇌 게임': 'Brain games for everyone',
   '크리스마스 리스': 'Christmas Wreath',
   '크리스마스 종': 'Christmas Bells',
   '크리스마스 도안': 'Christmas colouring sheets',

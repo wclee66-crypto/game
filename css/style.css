@@ -14,7 +14,8 @@
   --line:      #E5EDE8;
   --line-2:    #D3E0D8;
 
-  --accent:    #0E9E62;   /* 포인트 초록 */
+  --brand-green: #0E9E62;
+  --accent:    var(--brand-green);   /* 포인트 초록 */
   --accent-d:  #0A7B4C;
   --accent-s:  #E2F4EB;   /* 옅은 초록 */
   --accent-b:  #C6E7D6;   /* 옅은 초록 칸의 테두리 */
@@ -103,7 +104,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 앱 표시 — 새싹 마크 (rect 가 currentColor 를 쓰므로 색은 여기서 정한다) */
 .seal {
   flex: none; width: 2.2rem; height: 2.2rem; display: block;
-  color: var(--accent);
+  color: var(--brand-green);
 }
 
 /* ================= 본문 ================= */
@@ -338,6 +339,8 @@ body.is-door .view { max-width: 900px; padding-bottom: calc(env(safe-area-inset-
 .doorcard.doorcard--play .doorcard__desc { font-size: .84rem; color: var(--ink-2); line-height: 1.5; }
 .doorcard.doorcard--play .doorcard__go { padding: .6rem 1.1rem; background: transparent; border: 2px solid var(--c); color: var(--c); font-size: .92rem; }
 .doorcard.doorcard--play:hover, .doorcard.doorcard--play:focus-visible { border-color: var(--c); outline: none; }
+.doorcard--paper { text-decoration: none; }
+.doorcard--paper .doorcard__art { color: white; font-weight: 800; }
 .door__foot { margin: 1.2rem .3rem 0; font-size: .76rem; line-height: 1.6; color: var(--ink-3); text-align: center; word-break: keep-all; }
 
 /* ================= 두뇌 게임 입구 (누구나) =================
