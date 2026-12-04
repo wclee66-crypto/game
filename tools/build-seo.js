@@ -622,6 +622,12 @@ function gamePage(g, lang, C, games) {
     return '<tr><th>' + esc(l[0]) + '</th><td>' + esc(l[1]) + '</td></tr>';
   }).join('');
 
+  var guides = {
+    maze: ['첫걸음은 5칸 미로입니다. 출발점과 도착점을 먼저 찾아보세요.', '갈림길에서 손가락으로 두 길을 짚어 보세요. 막다른 길이면 직전 갈림길로 돌아오세요. 곁에서는 출구 위치만 가리켜 주세요.'],
+    math: ['첫걸음은 답이 10 이하인 덧셈과 뺄셈입니다. 예를 들어 3 + 2는 3에서 두 번 더 세어 5가 됩니다.', '종이에서는 답을 빈칸에 쓰고, 화면에서는 숫자 단추를 누르세요. 어려워하시면 첫 번째 수를 함께 읽고 기다려 주세요.'],
+    shadow: ['첫걸음부터 시작하세요. 위의 물건과 윤곽이 같은 그림자를 아래에서 골라 보세요.', '예를 들어 열쇠라면 둥근 머리와 끝의 톱니를 차례로 살펴보세요. 곁에서는 “끝부분이 어떻게 생겼나요?”라고 물어보세요.']
+  };
+  var guide = lang === 'ko' && guides[g.id];
   var landing = worksheetLanding(g, lang, C);
   var worksheetName = lang === 'ja' ? g.name + 'の無料プリント' : 'Free ' + g.name + ' Worksheets';
   var body =
@@ -633,7 +639,7 @@ function gamePage(g, lang, C, games) {
     '<p class="doc__cta"><a class="doc__btn" href="' + appUrl + '">' + C.play + '</a>' +
       (g.canPrint && !playOnly ? '<a class="doc__btn doc__btn--ghost" href="' + base + '/print/">' + C.printPage + '</a>' : '') +
     '</p>\n' +
-    (playOnly ? '' : '<p>' + esc(C.gameIntro(g)) + '</p>\n') +
+    (guide ? '<h2>처음 함께 해보기</h2><p>' + esc(guide[0]) + '</p><p>' + esc(guide[1]) + '</p>' : playOnly ? '' : '<p>' + esc(C.gameIntro(g)) + '</p>\n') +
     (landing ? '' : shotFigure(g.id, g.name, lang, C)) +
     (g.canPrint && !landing ? pdfBlock(lang, C, [g]) : '') +
     (lv ? '<h2>' + C.levels + '</h2>\n<ul class="doc__lv">' + lv + '</ul>\n' : '') +
@@ -688,11 +694,18 @@ function printPage(lang, C, games) {
     header(C, lang, alts) +
     '<main class="doc__main">\n' +
     '<h1>' + esc(C.printTitle) + '</h1>\n' +
+    (lang === 'ko' ? '<p class="doc__lead">오늘 풀 문제를 새로 만들거나, 준비된 활동지를 골라 인쇄하세요.</p>' +
+      '<p class="doc__cta"><a class="doc__btn" href="/?mode=care&amp;worksheet=new">새 문제 만들어 인쇄</a><a class="doc__btn doc__btn--ghost" href="#download">준비된 PDF 보기</a></p>' +
+      '<p>새 문제를 만들 때는 난이도와 정답지를 고르고 발행 기관명을 넣을 수 있습니다. 준비된 PDF는 다시 열어도 같은 문제입니다.</p>' +
+      '<h2>처음 해볼 활동지</h2><div class="doc__tiles">' + games.filter(function (g) {
+        return ['maze', 'math', 'shadow'].indexOf(g.id) >= 0;
+      }).map(function (g) {
+        return '<a class="doc__tile" href="/' + g.id + '/"><img src="/images/' + shot(g.id, lang).f + '" alt="' + esc(g.name) + ' 문제지 예시"><span>' + esc(g.name) + ' 안내 보기</span></a>';
+      }).join('') + '</div>' :
     '<p class="doc__lead">' + esc(C.printLead) + '</p>\n' +
     '<p class="doc__cta">' + (lang !== 'ko' && previews ? '<a class="doc__btn" href="#worksheet-gallery">' + firstLink + '</a>' : '') +
       '<a class="doc__btn' + (lang !== 'ko' && previews ? ' doc__btn--ghost' : '') + '" href="/' + LX[lang].qs + '">' + C.play + '</a></p>\n' +
-    (lang !== 'ko' ? previews : '') +
-    '<p>' + esc(C.printWho) + '</p>\n' +
+    previews + '<p>' + esc(C.printWho) + '</p>\n') +
     packsBlock(lang, C, null, true) +
     pdfBlock(lang, C, games.filter(function (g) { return g.canPrint; })) +
     (lang === 'ko' ? previews : '') +

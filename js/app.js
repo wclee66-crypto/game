@@ -1,7 +1,7 @@
 /* 새록 — 화면 전환과 홈·기록 화면 */
 window.App = (function () {
 
-  var APP_VERSION = 'v116';
+  var APP_VERSION = 'v117';
 
   /* 게임 목록은 index.html 에서 불러온 순서 그대로 저절로 만들어진다.
    * 새 게임을 넣을 때 여기에 이름을 적을 필요가 없다 —
@@ -1025,6 +1025,13 @@ window.App = (function () {
     if (['door', 'home', 'records'].concat(GAMES).indexOf(start) < 0) start = 'home';
     /* 게임으로 바로 들어오는 주소(#sudoku 등)는 고르기를 건너뛴다 — 핀·검색 페이지에서 온 분 */
     if (start === 'home' && (NEED_ENTRY || !Store.settings().mode)) start = 'door';
+    if (start === 'door' || start === 'home') {
+      if (new URLSearchParams(location.search).get('worksheet') === 'new') {
+        go('home');
+        Print.mixedDialog();
+        return;
+      }
+    }
     go(start);
   }
 
