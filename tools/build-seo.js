@@ -114,18 +114,18 @@ var COPY = {
      * 예전에는 모든 게임이 같은 소개글로 시작해, 구글이 페이지를 서로 같은 것으로 보았다. */
     gameTitle: function (g) { return g.name + (g.canPrint ? ' 무료 인쇄 문제지 · 어르신 두뇌 훈련 · ' : ' · ') + '새록'; },
     gameDesc: function (g) {
-      return g.name + ' 무료 인쇄 문제지 — ' + sent(g.tagline) + ' 어르신 치매 예방 두뇌 훈련, 난이도 5단계, ' +
+      return g.name + ' 무료 인쇄 문제지 — ' + sent(g.tagline) + ' 어르신 두뇌 훈련, 난이도 5단계, ' +
         (g.canPrint ? '가입 없이 PDF로 받아 바로 출력하실 수 있습니다.' : '가입 없이 바로 시작하실 수 있습니다.');
     },
     gameIntro: function (g) {
       return '「' + g.name + '」 — ' + sent(g.tagline) + ' 난이도가 5단계라 처음 하시는 어르신부터 익숙하신 분까지 맞춰 하실 수 있습니다. ' +
         (g.canPrint ? '문제지를 A4 용지에 무료로 인쇄하거나 PDF로 내려받아 종이로도 푸실 수 있습니다.' : '가입 없이 휴대폰과 컴퓨터에서 바로 하실 수 있습니다.');
     },
-    intro: '새록은 초기 치매 및 인지 장애 개선에 도움이 되는 게임을 무료로 이용하실 수 있는 ' +
+    intro: '새록은 그림 기억하기와 숫자 계산을 무료로 즐기는 ' +
            '두뇌 훈련 놀이터입니다. 컴퓨터·태블릿·휴대폰 어디서나 열리고, ' +
            '화면이 불편하시면 문제를 인쇄하여 사용하실 수도 있습니다.',
     printTitle: '어르신 두뇌 훈련 문제지',
-    printLead: '초기 치매 및 인지 장애 개선에 도움이 되는 ' +
+    printLead: '어르신이 집이나 센터에서 풀 수 있는 ' +
                '스도쿠·낱말찾기·숫자 계산·단어 순서·색칠 공부·틀린그림찾기 게임을 ' +
                'A4 용지에 몇 장이든 무료로 인쇄하실 수 있습니다.',
     printWho: '요양보호사·사회복지사·주간보호센터·노인복지관에서 그대로 쓰실 수 있습니다. ' +
@@ -428,7 +428,7 @@ function ogName(id, lang) { return id + '-og' + LX[lang].tail + '.png'; }
 
 /** 그림 설명 — 검색에 걸리는 것은 사실상 이 문장이다 */
 function shotAlt(name, lang) {
-  if (lang === 'ko') return name + ' 무료 인쇄 문제지 — 어르신 치매 예방 두뇌 훈련 활동지 (A4 한 장)';
+  if (lang === 'ko') return name + ' 무료 인쇄 문제지 — 어르신 두뇌 훈련 활동지 (A4 한 장)';
   if (lang === 'ja') return name + ' 無料プリント — 高齢者の認知症予防 脳トレ活動シート (A4 一枚)';
   return name + ' printable worksheet — free A4 brain training activity sheet for seniors';
 }
@@ -722,7 +722,7 @@ function printPage(lang, C, games) {
       lang: lang, url: url,
       alts: ALL_LANGS.map(function (l) { return { lang: l, href: SITE + LX[l].base + '/print/' }; }),
       /* 한국어는 사람들이 실제로 치는 말(치매 예방 · 무료 인쇄 · PDF)을 제목에 넣는다 (2026-11-21) */
-      title: lang === 'ko' ? '어르신 치매 예방 무료 인쇄 문제지 · A4 PDF 내려받기 · ' + C.brand : C.printTitle + ' · ' + C.brand,
+      title: lang === 'ko' ? '어르신 무료 인쇄 문제지 · A4 PDF 내려받기 · ' + C.brand : C.printTitle + ' · ' + C.brand,
       desc: C.printLead,
       siteName: C.siteName,
       body: body

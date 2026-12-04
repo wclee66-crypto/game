@@ -1,7 +1,7 @@
 /* 새록 — 화면 전환과 홈·기록 화면 */
 window.App = (function () {
 
-  var APP_VERSION = 'v117';
+  var APP_VERSION = 'v118';
 
   /* 게임 목록은 index.html 에서 불러온 순서 그대로 저절로 만들어진다.
    * 새 게임을 넣을 때 여기에 이름을 적을 필요가 없다 —
@@ -132,11 +132,9 @@ window.App = (function () {
     if (Store.settings().introDone) return '';
     return '<section class="about">' +
       '<button class="about__x" id="hmAboutX" aria-label="' + T('닫기') + '">×</button>' +
-      '<h2 class="about__h">' + T('머리를 쓰는 일이 가장 좋은 예방입니다') + '</h2>' +
+      '<h2 class="about__h">' + T('어르신을 위한 두뇌 놀이와 무료 활동지') + '</h2>' +
       '<p class="about__p">' +
-        T('새록은 초기 치매 및 인지 장애 개선에 도움이 되는 게임을 무료로 이용하실 수 있는 ' +
-          '두뇌 훈련 놀이터입니다. 어렵지 않은 놀이를 매일 조금씩 하시면 됩니다. ' +
-          '컴퓨터·태블릿·휴대폰 어디서나 열리고, 화면이 불편하시면 문제를 인쇄하여 사용하실 수도 있습니다.') +
+        T('그림을 기억하고, 숫자를 계산하고, 미로에서 길을 찾아보세요. 화면에서 바로 즐기거나 A4로 뽑아 가족·보호자와 함께 풀 수 있습니다.') +
       '</p>' +
       /* 왜 만들었는지를 짧게 적는다 — 처음 오신 분이 믿고 써 보시게 하는 것은 기능 설명이 아니다 */
       '<p class="about__p about__note">' +
@@ -303,7 +301,7 @@ window.App = (function () {
         '<p class="door__lead">' + T('게임은 모두 무료이고, 가입하지 않아도 됩니다.') + '</p>' +
         '<div class="door__list">' +
           door('care', T('어르신 · 보호자 · 요양 기관'), T('인지 훈련'),
-            T('큰 글씨와 쉬운 단계로 천천히. 치매 예방을 돕는 놀이와 무료 인쇄 문제지가 있습니다.'),
+            T('큰 글씨로 편하게 보세요. 쉬운 단계부터 시작하거나 종이 문제지를 골라 보세요.'),
             T('인지 훈련 하기')) +
           door('play', T('누구나'), T('두뇌 게임'),
             T('스도쿠·계산 퍼즐·미로 같은 퍼즐을 매일 10분씩. 날마다 바뀌는 오늘의 도전이 기다립니다.'),
@@ -542,7 +540,7 @@ window.App = (function () {
         (play
           ? '<h2 class="sec">' + T('오늘의 도전') + '<span class="sec__note">' + T('날마다 바뀝니다') + '</span></h2>'
           : '<div class="home-game-heading"><h2 class="sec">' + T('게임 고르기') + '</h2><p>' +
-            T('매일 조금씩, 여러 종목을 골고루 하는 것이 두뇌 건강에 좋습니다.') + '</p></div>') +
+            T('오늘 해 보고 싶은 놀이를 골라 보세요.') + '</p></div>') +
         (play ? '<div class="gamelist">' + homeList.map(gameCard).join('') + '</div>' : careGroups()) +
         (restList.length
           ? '<h2 class="sec">' + T('나머지 게임') + '</h2>' +
@@ -965,7 +963,7 @@ window.App = (function () {
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', play
       ? T('스도쿠·계산 퍼즐·미로 등 날마다 바뀌는 두뇌 게임을 무료로. 가입 없이 바로 시작하고, 날짜별 점수가 기록됩니다.')
-      : T('스도쿠·낱말찾기·숫자 계산·단어 순서·상식퀴즈·색칠 공부·틀린그림찾기를 매일 조금씩. 날짜별 점수가 기록되는 치매 예방 두뇌 훈련 앱'));
+      : T('스도쿠, 숫자 계산, 미로찾기를 화면이나 A4 활동지로 즐기세요. 화면에서 푼 게임의 점수는 날짜별로 기록됩니다.'));
   }
 
   /** 처음 한 번(또는 ENTRY_ROUND 를 올렸을 때) 대문에서 입구를 고른다. 점수·다른 설정은 그대로 둔다.

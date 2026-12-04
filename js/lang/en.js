@@ -88,7 +88,7 @@ window.I18N.dict.en = {
   '두뇌 게임 하기': 'Play brain games',
   '어르신 · 보호자 · 요양 기관': 'Seniors · Carers · Care homes',
   '인지 훈련': 'Senior Brain Training',
-  '큰 글씨와 쉬운 단계로 천천히. 치매 예방을 돕는 놀이와 무료 인쇄 문제지가 있습니다.': 'Large print and gentle levels, at your own pace. Activities that support memory, plus free printable worksheets.',
+  '큰 글씨로 편하게 보세요. 쉬운 단계부터 시작하거나 종이 문제지를 골라 보세요.': 'Choose large print, start with an easy level or try a paper worksheet.',
   '인지 훈련 하기': 'Start senior training',
   '나중에 설정(⚙)에서 언제든 바꾸실 수 있습니다. 점수 기록은 함께 쓰입니다.': 'You can switch any time in Settings (⚙). Your scores are shared between both.',
   '매일 10분, 두뇌 운동': 'Ten minutes a day for your brain',
@@ -217,8 +217,7 @@ window.I18N.dict.en = {
   /* ---------- 아래 탭 · 브라우저 제목 ---------- */
   '홈': 'Home',
   '새록 · 두뇌 훈련': 'Saerok · Brain Training',
-  '스도쿠·낱말찾기·숫자 계산·단어 순서·상식퀴즈·색칠 공부·틀린그림찾기를 매일 조금씩. 날짜별 점수가 기록되는 치매 예방 두뇌 훈련 앱':
-    'Sudoku, mental math, a general knowledge quiz, colour by number and spot the difference — a little every day. A free brain-training app for older adults that keeps a daily score.',
+  '스도쿠, 숫자 계산, 미로찾기를 화면이나 A4 활동지로 즐기세요. 화면에서 푼 게임의 점수는 날짜별로 기록됩니다.': 'Enjoy sudoku, arithmetic and mazes on screen or on paper. Scores for online games are saved by date.',
 
   /* ---------- 홈 ---------- */
   '오늘 {n}종목 완료': '{n} done today',
@@ -244,13 +243,11 @@ window.I18N.dict.en = {
     'Each bar is that day’s total. If you play a game more than once, only your best score counts.',
   '점수 규칙 한눈에': 'Scoring at a glance',
   '기록 자세히': 'Full record',
-  '매일 조금씩, 여러 종목을 골고루 하는 것이 두뇌 건강에 좋습니다.':
-    'A little every day, across different games, is best for your mind.',
+  '오늘 해 보고 싶은 놀이를 골라 보세요.': 'Choose an activity to try today.',
 
   /* ---------- 이 사이트 소개 ---------- */
-  '머리를 쓰는 일이 가장 좋은 예방입니다': 'Using your mind is the best prevention',
-  '새록은 초기 치매 및 인지 장애 개선에 도움이 되는 게임을 무료로 이용하실 수 있는 두뇌 훈련 놀이터입니다. 어렵지 않은 놀이를 매일 조금씩 하시면 됩니다. 컴퓨터·태블릿·휴대폰 어디서나 열리고, 화면이 불편하시면 문제를 인쇄하여 사용하실 수도 있습니다.':
-    'Saerok is a brain-training playground where games that help with early dementia and ' +
+  '어르신을 위한 두뇌 놀이와 무료 활동지': 'Brain games and free worksheets for seniors',
+  '그림을 기억하고, 숫자를 계산하고, 미로에서 길을 찾아보세요. 화면에서 바로 즐기거나 A4로 뽑아 가족·보호자와 함께 풀 수 있습니다.': 'Remember pictures, work out sums or find your way through a maze. Play on screen or print a worksheet to share with family or a caregiver.' +
     'mild cognitive decline are free to play. A little every day is enough. It opens on a ' +
     'computer, a tablet or a phone, and if the screen is hard to use you can print the puzzles instead.',
   '제가 치매를 앓으시는 어머니를 위해 인터넷에서 문제를 검색하다가 찾기가 너무 힘들어 직접 만들어 쓰던 것입니다. 다른 분들에게도 도움이 되면 좋겠다는 생각에 올려 봅니다.':
