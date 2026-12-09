@@ -2153,3 +2153,7 @@ button.vm-picture-card:focus-visible { outline:3px solid var(--accent-d); outlin
 .editorial h3,.editorial h4 {margin:1.25em 0 .4em}
 .editorial aside {padding:1rem;background:var(--surf);border-inline-start:4px solid var(--accent)}
 @media print {.site-guide,.reading-area,.saerok-footer {display:none!important}}
+.winter-class-card {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.winter-class-card h2 {margin:0;font-size:1.25em}
+.winter-class-card p {margin:.35em 0}
+.winter-class-card .btn {text-decoration:none;text-align:center}

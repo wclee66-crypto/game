@@ -1,7 +1,7 @@
 /* 새록 — 화면 전환과 홈·기록 화면 */
 window.App = (function () {
 
-  var APP_VERSION = 'v120';
+  var APP_VERSION = 'v121';
 
   /* 게임 목록은 index.html 에서 불러온 순서 그대로 저절로 만들어진다.
    * 새 게임을 넣을 때 여기에 이름을 적을 필요가 없다 —
@@ -552,6 +552,11 @@ window.App = (function () {
           '</button>' +
         '</div>' +
 
+        (!play && I18N.get() === 'ko'
+          ? '<section class="card winter-class-card"><div><h2>' + T('주간보호센터 인지활동 수업 책자') + '</h2><p>' +
+            T('《겨울 추억》 활동지·정답지·수업 진행 순서를 한 권에 담았습니다.') + '</p><strong>' +
+            T('1일차 견본 무료 · 30일치 PDF 3,000원') + '</strong></div><a class="btn btn--primary" href="/winter-class/">' +
+            T('무료 견본과 책자 보기') + '</a></section>' : '') +
         (play
           ? '<h2 class="sec">' + T('오늘의 도전') + '<span class="sec__note">' + T('날마다 바뀝니다') + '</span></h2>'
           : '<div class="home-game-heading"><h2 class="sec">' + T('게임 고르기') + '</h2><p>' +
