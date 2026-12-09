@@ -78,7 +78,7 @@ function loadGames(lang) {
   run('js/data/pictures.js');
   run('js/data/listen-data.js');
 
-  ['sudoku', 'wordsearch', 'math', 'wordorder', 'quiz', 'coloring', 'spot', 'maze', 'mathcross', 'copyfig', 'dot2dot', 'shapecount', 'clock', 'listen', 'numsearch', 'shadow', 'numpair', 'numrule', 'numpath', 'cardmatch', 'nonogram', 'queens', 'altlink', 'changedpicplay'].forEach(function (id) {
+  ['sudoku', 'wordsearch', 'math', 'wordorder', 'quiz', 'coloring', 'spot', 'maze', 'mathcross', 'copyfig', 'dot2dot', 'shapecount', 'clock', 'listen', 'numsearch', 'shadow', 'numpair', 'numrule', 'numpath', 'cardmatch', 'nonogram', 'queens', 'altlink', 'changedpicplay', 'visualmemory'].forEach(function (id) {
     run('js/games/' + id + '.js');
   });
 
@@ -502,6 +502,7 @@ o.body +
 '\n</body>\n</html>\n';
 }
 
+var editorial = require('./editorial');
 function header(C, lang, altLinks) {
   var others = (altLinks || []).map(function (a) {
     return '  <a class="doc__lang" href="' + a.href + '">' + a.label + '</a>\n';
@@ -513,7 +514,7 @@ function header(C, lang, altLinks) {
       '<path d="M56 80 Q75.2 66.4 77 43 Q57.8 56.6 56 80 Z" opacity=".78"></path>' +
       '<path d="M50 81 Q61.5 49 50 17 Q38.5 49 50 81 Z"></path></g></svg>' +
       '<span>' + C.brand + '</span></a>\n' +
-    others +
+    (lang === 'ko' ? '<a class="doc__lang" href="/guides/">두뇌 건강 가이드</a>' : '') + others +
     '</header>\n';
 }
 
@@ -537,6 +538,7 @@ function footer(C, lang, games, hereId) {
     '<a href="' + LX[lang].base + '/print/">' + C.printPage + '</a> · ' +
     '<a href="' + LX[lang].base + '/brain-games/">' + C.brainLink + '</a> · ' +
     '<a href="' + LX[lang].base + '/privacy/">' + PRIVACY[lang].title + '</a>\n' +
+    '<nav><a href="/about/">' + ({ko:'사이트 소개',en:'About (Korean)',ja:'サイト紹介（韓国語）'})[lang] + '</a> · <a href="/terms/">' + ({ko:'이용약관',en:'Terms (Korean)',ja:'利用規約（韓国語）'})[lang] + '</a> · <a href="/contact/">' + ({ko:'문의하기',en:'Contact (Korean)',ja:'お問い合わせ（韓国語）'})[lang] + '</a></nav><small>© ' + C.brand + '</small>' +
     '  <p>' + C.free + '</p>\n' +
     '</footer>\n';
 }
@@ -610,7 +612,8 @@ function gamePage(g, lang, C, games) {
   var avail = ALL_LANGS.filter(function (l) { return playable(g, l); });
   var alts = altsOf(g.id, lang, avail);
   var playOnly = g.modes && g.modes.indexOf('care') < 0;
-  var appUrl = playOnly ? playHref(lang, g.id) : '/' + LX[lang].qs + '#' + g.id;
+  var careUrl = '/?mode=care' + (lang === 'ko' ? '' : '&amp;lang=' + lang);
+  var appUrl = playOnly ? playHref(lang, g.id) : careUrl + '#' + g.id;
 
   var lv = g.order.map(function (k) {
     var L = g.levels[k];
@@ -645,6 +648,7 @@ function gamePage(g, lang, C, games) {
     (lv ? '<h2>' + C.levels + '</h2>\n<ul class="doc__lv">' + lv + '</ul>\n' : '') +
     (rules ? '<h2>' + C.scoring + '</h2>\n<table class="doc__tbl"><tbody>' + rules + '</tbody></table>\n' : '') +
     (playOnly ? '' : '<p class="doc__note">' + esc(C.story) + '</p>\n') +
+    (lang === 'ko' ? editorial.guide(g.id) : '') +
     '</main>\n' +
     footer(C, lang, games, g.id);
 
@@ -654,7 +658,7 @@ function gamePage(g, lang, C, games) {
       lang: lang, url: url,
       alts: avail.map(function (l) { return { lang: l, href: SITE + LX[l].base + '/' + g.id + '/' }; }),
       title: playOnly ? g.name + ' · ' + C.brand : C.gameTitle(g),
-      desc: playOnly ? g.tagline : C.gameDesc(g),
+      desc: !g.canPrint || playOnly ? g.name + ' · ' + g.tagline : C.gameDesc(g),
       siteName: C.siteName,
       image: shot(g.id, lang) && ogName(g.id, lang),        /* 그 게임 카드가 카톡에 나오게 */
       imageAlt: shotAlt(g.name, lang),
@@ -713,6 +717,7 @@ function printPage(lang, C, games) {
     '<h2>' + C.printHow + '</h2>\n<ol class="doc__lv">' + steps + '</ol>\n' +
     '<p>' + esc(C.printNote) + '</p>\n' +
     '<p class="doc__note">' + esc(C.story) + '</p>\n' +
+    (lang === 'ko' ? editorial.guide('print') : '') +
     '</main>\n' +
     footer(C, lang, games, null);
 
@@ -868,6 +873,7 @@ function packPage(lang, C, games, kind) {
     '<p class="doc__cta"><a class="doc__btn" href="/' + LX[lang].qs + '">' + C.play + '</a>' +
       '<a class="doc__btn doc__btn--ghost" href="' + base + '/print/">' + C.printPage + '</a></p>\n' +
     '<p class="doc__note">' + esc(C.story) + '</p>\n' +
+    (lang === 'ko' ? editorial.guide(slug) : '') +
     '</main>\n' +
     footer(C, lang, games, null);
 
@@ -946,7 +952,7 @@ function privacyPage(lang, C, games) {
     '<main class="doc__main">\n' +
     '<h1>' + esc(P.title) + '</h1>\n' +
     '<p class="doc__lead">' + esc(P.lead) + '</p>\n' +
-    parts + '\n' +
+    parts + '\n' + (lang === 'ko' ? '<p><a href="https://myadcenter.google.com/">Google 맞춤 광고 설정 열기</a> · <a href="https://optout.aboutads.info/">참여 광고업체의 맞춤 광고 설정 열기</a></p>' : '') +
     '<p class="doc__note">' + esc(P.date) + '</p>\n' +
     '</main>\n' +
     footer(C, lang, games, null);
@@ -1018,6 +1024,29 @@ ALL_LANGS.forEach(function (lang) {
 
 /* sitemap.xml — 주소와 함께 그 페이지의 그림도 적는다.
    이미지 검색에 문제지 그림이 걸리려면 이 목록이 있는 편이 훨씬 빠르다. */
+fs.writeFileSync(path.join(ROOT,'js/data/activity-guides-ko.js'),'window.SaerokGuides = '+JSON.stringify(Object.fromEntries(Object.keys(editorial.activities).map(id => [id,editorial.guide(id)])))+';\n');
+var koreanGames = loadGames('ko').games;
+var names = Object.fromEntries(koreanGames.map(g => [g.id,g.name]));
+Object.assign(names, {print:'무료 A4 활동지', 'christmas-worksheets':'크리스마스 활동지', '30-day-worksheets':'30일 활동지'});
+function editorialPage(slug, title, desc, content) {
+  var html = page({lang:'ko',url:SITE+'/'+slug+'/',title:title+' · 새록',desc:desc,siteName:'새록',
+    body:header(COPY.ko,'ko')+'<main class="doc__main">'+content+'</main>'+footer(COPY.ko,'ko',koreanGames,null)});
+  write(slug,html);
+  made.push('/'+slug+'/');
+  return html;
+}
+var cards = editorial.columns.map(function(row) {
+  editorialPage('guides/'+row[0],row[1],row[2],editorial.column(row,names));
+  return '<h2><a href="/guides/'+row[0]+'/">'+row[1]+'</a></h2><p>'+row[2]+'</p>';
+});
+editorialPage('guides','두뇌 건강 가이드','가정과 주간보호센터에서 함께할 숫자, 말, 공간 놀이와 일주일 활동 계획을 살펴보세요.','<h1>두뇌 건강 가이드</h1>'+cards.join('') + '<aside class="editorial"><h2>인지 건강에 관한 근거</h2><p>놀이에서 어떤 능력을 쓰는지와 오래 지속되는 건강 효과는 구분해서 살펴야 합니다. <a href="https://www.nia.nih.gov/health/cognitive-health-and-older-adults/">미국 국립노화연구소의 인지 건강 안내</a>와 <a href="https://www.who.int/publications/i/item/9789240123557">세계보건기구의 치매 위험 감소 지침</a>에서 연구 결과를 읽을 수 있습니다.</p></aside>');
+Object.entries(editorial.trust).forEach(function(entry) {
+  var slug=entry[0], data=entry[1];
+  var html=editorialPage(slug,data[0],data[1],'<h1>'+data[0]+'</h1><p>'+data[1]+'</p>'+data[2]);
+  fs.writeFileSync(path.join(ROOT,slug+'.html'),html);
+});
+fs.copyFileSync(path.join(ROOT,'privacy/index.html'),path.join(ROOT,'privacy.html'));
+made.push('/health/');
 var urls = ['/'].concat(made).map(function (u) {
   var imgs = (shots[u] || []).map(function (im) {
     return '\n    <image:image><image:loc>' + SITE + '/images/' + im.f + '</image:loc>' +

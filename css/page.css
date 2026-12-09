@@ -185,3 +185,5 @@
 .doc__dl b { font-size: .96rem; font-weight: 800; color: var(--accent-d); }
 .doc__dl span { font-size: .9rem; color: var(--ink); }
 .doc__dl em { font-style: normal; font-size: .76rem; color: var(--ink-3); }
+
+.doc__top { flex-wrap: wrap; }

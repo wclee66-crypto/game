@@ -2144,3 +2144,12 @@ button.vm-picture-card:focus-visible { outline:3px solid var(--accent-d); outlin
   .ps-change-cell svg { width: 14mm; }
   .ps-change-cell.is-changed { border: 1mm solid #000; }
 }
+.site-guide,.reading-area,.saerok-footer {max-width:var(--col);margin-inline:auto;padding:1rem;overflow-wrap:anywhere}
+.site-guide a,.reading-area a,.saerok-footer a {color:var(--accent);text-underline-offset:.2em}
+.reading-area summary {cursor:pointer;font-weight:700;padding:.8em;background:var(--surf)}
+.saerok-footer {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem 1.2rem;padding-bottom:6rem}
+.saerok-footer a {padding:.45em 0}
+.editorial {max-width:72ch;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.editorial h3,.editorial h4 {margin:1.25em 0 .4em}
+.editorial aside {padding:1rem;background:var(--surf);border-inline-start:4px solid var(--accent)}
+@media print {.site-guide,.reading-area,.saerok-footer {display:none!important}}

@@ -1,7 +1,7 @@
 /* 새록 — 화면 전환과 홈·기록 화면 */
 window.App = (function () {
 
-  var APP_VERSION = 'v119';
+  var APP_VERSION = 'v120';
 
   /* 게임 목록은 index.html 에서 불러온 순서 그대로 저절로 만들어진다.
    * 새 게임을 넣을 때 여기에 이름을 적을 필요가 없다 —
@@ -259,6 +259,16 @@ window.App = (function () {
     else if (route === 'records') renderRecords();
     else Games[route].mount(view);
 
+    var reading = document.getElementById('readingArea');
+    var korean = I18N.get() === 'ko';
+    document.getElementById('guideNav').hidden = !korean || (route !== 'door' && route !== 'home');
+    reading.innerHTML = '';
+    if (korean && current && window.SaerokGuides[current]) {
+      reading.innerHTML = '<details><summary>' + T('활동 방법과 자주 묻는 질문') + '</summary>' + window.SaerokGuides[current] + '</details>';
+    } else if (korean && (route === 'door' || route === 'home')) {
+      reading.innerHTML = '<h2><a href="/guides/">' + T('두뇌 건강 가이드') + '</a></h2><p>' + T('가족과 함께 푸는 방법과 일주일 활동 계획을 읽어 보세요.') + '</p>';
+    }
+    reading.hidden = !reading.innerHTML;
     location.hash = route;
   }
   function titles_default() {
@@ -1036,6 +1046,7 @@ window.App = (function () {
       }
     }
     go(start);
+    if (new URLSearchParams(location.search).get('contact') === '1' && Suggest.ready()) Suggest.open();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
