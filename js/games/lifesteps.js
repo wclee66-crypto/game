@@ -78,6 +78,17 @@ window.Games.lifesteps = (function () {
   }
   return {id:id,name:name,tagline:T('생활 속 장면을 보고 다음 행동을 골라 보세요.'),langs:['ko'],modes:['care'],levels:levels,levelOrder:order,
     rules:{title:name,lines:[[T('하는 법'),T('생활 속 장면을 보고 다음 행동을 골라 보세요.')]]},
-    photo:photo,caption:caption,prompt:prompt,scene:scene,makeForPrint:function(k){return make(order.indexOf(k),Math.floor(Math.random()*4));},
+    photo:photo,caption:caption,prompt:prompt,scene:scene,makeForPrint:function(k){
+      var l=order.indexOf(k), story=Math.floor(Math.random()*4), q=make(l,story);
+      var extra=[];
+      stories.forEach(function(_,i){
+        if(i!==story) [0,1,2,3].forEach(function(step){
+          var n=i*4+step;
+          if(q.choices.indexOf(n)<0) extra.push(n);
+        });
+      });
+      q.choices=shuffle(q.choices.concat(shuffle(extra).slice(0,(l<2?4:6)-q.choices.length)));
+      return q;
+    },
     hasProgress:function(){return !!Store.getSession(id);},mount:function(el){el.innerHTML='<section class="ou-game ls-game"></section>';root=el.firstChild;state=Store.getSession(id);if(state)draw();else menu();},unmount:stop};
 })();

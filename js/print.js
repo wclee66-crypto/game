@@ -976,7 +976,7 @@ window.Print = (function () {
       return '<span class="ou-picture">' + game.picture(name) + '</span><b>' + T(name) + '</b>';
     }
     for (var i = 0; i < o.count; i++) {
-      var q = game.makeForPrint(o.level), level = game.levels[o.level].name;
+      var q = game.makeForPrint(o.level), level = T('난이도 {n}단계', {n:game.levels[o.level].step});
       pages.push('<section class="ps-sheet photo-sheet">' + sheetHead(game.name, level, q.text) +
         '<p>' + T('알맞은 물건 {n}개에 동그라미를 하세요.', {n:q.answers.length}) + '</p>' +
         photoGrid(q.choices, card) + '</section>');
@@ -991,7 +991,7 @@ window.Print = (function () {
       for (var i = 0; i < o.count; i++) {
         var q = g.makeForPrint(o.level);
         var guide = level.step === 5 ? T('순서에 맞게 사진에 1, 2를 써 주세요.') : T('알맞은 사진에 동그라미를 하세요.');
-        var head = sheetHead(g.name, level.name, level.step === 5 ? T('다음 두 행동은 무엇일까요?') : g.prompt(level.step-1));
+        var head = sheetHead(g.name, T('난이도 {n}단계', {n:level.step}), level.step === 5 ? T('다음 두 행동은 무엇일까요?') : g.prompt(level.step-1));
         var scenes = '<div class="ls-scenes">' + g.scene('지금 장면', q.start) +
           (q.end !== null ? g.scene('나중 장면', q.end) : '') + '</div>';
         pages.push('<section class="ps-sheet photo-sheet photo-sheet--steps">' + head + scenes +

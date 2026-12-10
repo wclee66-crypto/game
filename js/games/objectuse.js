@@ -88,6 +88,13 @@ window.Games.objectuse = (function () {
   }
   return {id:id,name:title,tagline:T('생활 속 물건의 쓰임을 떠올려 보세요.'),langs:['ko'],modes:['care'],levels:levels,levelOrder:order,
     rules:{title:title,lines:[[T('하는 법'),T('질문에 맞는 물건을 골라 주세요.')]]},picture:picture,
-    makeForPrint:function(k){var l=Math.max(0,order.indexOf(k));return question(l,Math.floor(Math.random()*4));},
+    makeForPrint:function(k){
+      var l=Math.max(0,order.indexOf(k)), q=question(l,Math.floor(Math.random()*4));
+      var extra=mix(['우표','칫솔','열쇠','망치','양말','빗','손전등','봉투','가위'].filter(function(name){
+        return q.choices.indexOf(name)<0;
+      }));
+      q.choices=mix(q.choices.concat(extra.slice(0,(l<2?4:6)-q.choices.length)));
+      return q;
+    },
     hasProgress:function(){return !!Store.getSession(id);},mount:function(el){el.innerHTML='<section class="ou-game"></section>';root=el.firstChild;s=Store.getSession(id);if(s)draw();else menu();},unmount:stop};
 })();
