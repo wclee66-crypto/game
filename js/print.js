@@ -963,19 +963,25 @@ window.Print = (function () {
     return pages.join('');
   }
 
+  function photoGrid(items, render, numbered) {
+    return '<div class="ou-paper photo-grid photo-grid--' + items.length + '">' + items.map(function (item, i) {
+      var number = numbered ? '<strong>' + T('{n}번째', {n:i+1}) + '</strong>' : '';
+      return '<div>' + number + render(item) + '</div>';
+    }).join('') + '</div>';
+  }
+
   function objectUseSheets(o) {
     var game = Games.objectuse, pages = [];
+    function card(name) {
+      return '<span class="ou-picture">' + game.picture(name) + '</span><b>' + T(name) + '</b>';
+    }
     for (var i = 0; i < o.count; i++) {
-      var q = game.makeForPrint(o.level);
-      var cards = q.choices.map(function (name) {
-        return '<div><div class="ou-picture">' + game.picture(name) + '</div><strong>' + T(name) + '</strong></div>';
-      }).join('');
-      pages.push('<section class="ps-sheet">' + sheetHead(game.name, game.levels[o.level].name, q.text) +
-        '<p>' + T('알맞은 물건 {n}개에 동그라미를 하세요.', {n:q.answers.length}) +
-        '</p><div class="ou-paper">' + cards + '</div></section>');
-      if (o.answer) pages.push('<section class="ps-sheet ps-sheet--ans">' +
-        sheetHead(game.name, game.levels[o.level].name, T('정답')) + '<h2>' + q.text + '</h2><p>' +
-        q.answers.map(function (a) { return T(a); }).join(', ') + '</p></section>');
+      var q = game.makeForPrint(o.level), level = game.levels[o.level].name;
+      pages.push('<section class="ps-sheet photo-sheet">' + sheetHead(game.name, level, q.text) +
+        '<p>' + T('알맞은 물건 {n}개에 동그라미를 하세요.', {n:q.answers.length}) + '</p>' +
+        photoGrid(q.choices, card) + '</section>');
+      if (o.answer) pages.push('<section class="ps-sheet ps-sheet--ans photo-sheet">' +
+        sheetHead(game.name, level, q.text) + '<h2>' + T('정답') + '</h2>' + photoGrid(q.answers, card) + '</section>');
     }
     return pages.join('');
   }
@@ -985,11 +991,13 @@ window.Print = (function () {
       for (var i = 0; i < o.count; i++) {
         var q = g.makeForPrint(o.level);
         var guide = level.step === 5 ? T('순서에 맞게 사진에 1, 2를 써 주세요.') : T('알맞은 사진에 동그라미를 하세요.');
-        pages.push('<section class="ps-sheet">' + sheetHead(g.name, level.name, g.prompt(level.step-1)) +
-          '<div class="ls-scenes">' + g.scene('지금 장면', q.start) + (q.end!==null ? g.scene('나중 장면',q.end) : '') +
-          '</div><p>' + guide + '</p><div class="ou-paper">' + q.choices.map(function(n){return '<div>'+g.photo(n)+'</div>';}).join('') + '</div></section>');
-        if(o.answer) pages.push('<section class="ps-sheet ps-sheet--ans">' + sheetHead(g.name,level.name,T('정답')) +
-          '<h2>'+g.caption(q.start)+' → '+q.answers.map(g.caption).join(' → ')+'</h2></section>');
+        var head = sheetHead(g.name, level.name, level.step === 5 ? T('다음 두 행동은 무엇일까요?') : g.prompt(level.step-1));
+        var scenes = '<div class="ls-scenes">' + g.scene('지금 장면', q.start) +
+          (q.end !== null ? g.scene('나중 장면', q.end) : '') + '</div>';
+        pages.push('<section class="ps-sheet photo-sheet photo-sheet--steps">' + head + scenes +
+          '<p>' + guide + '</p>' + photoGrid(q.choices, g.photo) + '</section>');
+        if (o.answer) pages.push('<section class="ps-sheet ps-sheet--ans photo-sheet photo-sheet--steps">' +
+          head + scenes + '<h2>' + T('정답') + '</h2>' + photoGrid(q.answers, g.photo, q.answers.length > 1) + '</section>');
       }
       return pages.join('');
     },

@@ -2180,3 +2180,19 @@ button.vm-picture-card:focus-visible { outline:3px solid var(--accent-d); outlin
 .ls-scenes .ou-picture img {display:block}
 .ls-game .ou-grid b {white-space:normal}
 @media print {.ls-scenes .ou-picture img {height:34mm}}
+@media print {
+  .photo-sheet {font-size:17pt;line-height:1.25;color:#111}
+  .photo-sheet .ps-sub {font-size:20pt;font-weight:700;line-height:1.32;margin:4mm 0}
+  .photo-sheet > p:not(.ps-sub), .photo-sheet > h2 {margin:3mm 0;font-size:17pt}
+  .photo-sheet .photo-grid {gap:3mm;margin:3mm 0}
+  .photo-sheet .photo-grid > div {padding:2mm;gap:1mm;font-size:19pt;background:white}
+  .photo-sheet .photo-grid img {height:76mm}
+  .photo-sheet .photo-grid--1 {grid-template-columns:1fr}
+  .photo-sheet .photo-grid--1 img {height:133mm}
+  .photo-sheet .photo-grid--2 img {height:95mm}
+  .photo-sheet .ls-scenes {justify-content:center}
+  .photo-sheet .ls-scenes figure {max-width:90mm;padding:1mm;font-size:16pt}
+  .photo-sheet .ls-scenes .ou-picture img {height:46mm}
+  .photo-sheet--steps .photo-grid img {height:45mm}
+  .photo-sheet--steps .photo-grid--2 img,.photo-sheet--steps .photo-grid--1 img {height:79mm}
+}
