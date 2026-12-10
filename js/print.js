@@ -980,6 +980,19 @@ window.Print = (function () {
     return pages.join('');
   }
   var SHEETS = {
+    lifesteps: function(o) {
+      var g = Games.lifesteps, pages = [], level = g.levels[o.level];
+      for (var i = 0; i < o.count; i++) {
+        var q = g.makeForPrint(o.level);
+        var guide = level.step === 5 ? T('순서에 맞게 사진에 1, 2를 써 주세요.') : T('알맞은 사진에 동그라미를 하세요.');
+        pages.push('<section class="ps-sheet">' + sheetHead(g.name, level.name, g.prompt(level.step-1)) +
+          '<div class="ls-scenes">' + g.scene('지금 장면', q.start) + (q.end!==null ? g.scene('나중 장면',q.end) : '') +
+          '</div><p>' + guide + '</p><div class="ou-paper">' + q.choices.map(function(n){return '<div>'+g.photo(n)+'</div>';}).join('') + '</div></section>');
+        if(o.answer) pages.push('<section class="ps-sheet ps-sheet--ans">' + sheetHead(g.name,level.name,T('정답')) +
+          '<h2>'+g.caption(q.start)+' → '+q.answers.map(g.caption).join(' → ')+'</h2></section>');
+      }
+      return pages.join('');
+    },
     objectuse: objectUseSheets,
     sudoku: sudokuSheets,
     wordsearch: wordsearchSheets,

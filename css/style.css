@@ -2173,3 +2173,10 @@ button.vm-picture-card:focus-visible { outline:3px solid var(--accent-d); outlin
 .ou-paper>div {min-height:44mm;border:1px solid #888}
 .ou-picture img {width:100%;height:clamp(7rem,18vw,12rem);object-fit:contain;background:white;border-radius:.5rem}
 .ou-paper .ou-picture img {height:38mm}
+.ls-scenes {display:flex;gap:.6rem;flex-wrap:wrap}
+.ls-scenes figure {margin:0;padding:.5rem;border:1px solid var(--line);border-radius:.8rem;text-align:center;flex:1;max-width:18rem;min-width:0}
+.ls-scenes figcaption {font-weight:bold;color:var(--accent);margin-bottom:.3rem}
+.ls-scenes .ou-picture {display:block}
+.ls-scenes .ou-picture img {display:block}
+.ls-game .ou-grid b {white-space:normal}
+@media print {.ls-scenes .ou-picture img {height:34mm}}
