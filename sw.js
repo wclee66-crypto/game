@@ -4,11 +4,11 @@
  * 인터넷이 없거나 서버가 꺼져 있으면 저장해 둔 파일로 실행합니다.
  * 파일을 고친 뒤에는 아래 VERSION 을 올려 주세요. (js/app.js 의 APP_VERSION 도 같이)
  */
-var VERSION = 'malgeunddeul-v123';
+var VERSION = 'malgeunddeul-v125';
 /* 아래 목록은 '최소한 이것만은 저장해 둔다'는 안전망이다.
  * 실제로 저장할 파일은 install 때 index.html 을 읽어서 스스로 찾아낸다.
  * 그래서 새 게임 파일을 index.html 에 한 줄 넣으면 이 목록은 손대지 않아도 된다. */
-var ASSETS = ['/winter-class/', '/winter-class/sample.png', '/winter-class/winter-day-01.pdf',
+var ASSETS = ['/images/objectuse/brush.jpg', '/images/objectuse/cap.jpg', '/images/objectuse/chopsticks.jpg', '/images/objectuse/comb.jpg', '/images/objectuse/envelope.jpg', '/images/objectuse/fork.jpg', '/images/objectuse/glasses.jpg', '/images/objectuse/gloves.jpg', '/images/objectuse/hammer.jpg', '/images/objectuse/key.jpg', '/images/objectuse/nail.jpg', '/images/objectuse/needle.jpg', '/images/objectuse/paper.jpg', '/images/objectuse/pencil.jpg', '/images/objectuse/ruler.jpg', '/images/objectuse/scarf.jpg', '/images/objectuse/scissors.jpg', '/images/objectuse/soap.jpg', '/images/objectuse/socks.jpg', '/images/objectuse/spoon.jpg', '/images/objectuse/stamp.jpg', '/images/objectuse/thread.jpg', '/images/objectuse/toothbrush.jpg', '/images/objectuse/toothpaste.jpg', '/images/objectuse/torch.jpg', '/images/objectuse/umbrella.jpg', '/js/games/objectuse.js', '/winter-class/', '/winter-class/sample.png', '/winter-class/winter-day-01.pdf',
   './', './index.html', './manifest.json', './favicon.ico',
   './guides/',
   './guides/number-puzzles/', './guides/everyday-habits/', './guides/words-and-writing/', './guides/family-conversation/', './guides/color-and-space/', './guides/screen-and-paper/', './guides/attention-routine/', './guides/weekly-plan/',

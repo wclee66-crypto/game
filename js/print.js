@@ -963,7 +963,24 @@ window.Print = (function () {
     return pages.join('');
   }
 
+  function objectUseSheets(o) {
+    var game = Games.objectuse, pages = [];
+    for (var i = 0; i < o.count; i++) {
+      var q = game.makeForPrint(o.level);
+      var cards = q.choices.map(function (name) {
+        return '<div><div class="ou-picture">' + game.picture(name) + '</div><strong>' + T(name) + '</strong></div>';
+      }).join('');
+      pages.push('<section class="ps-sheet">' + sheetHead(game.name, game.levels[o.level].name, q.text) +
+        '<p>' + T('알맞은 물건 {n}개에 동그라미를 하세요.', {n:q.answers.length}) +
+        '</p><div class="ou-paper">' + cards + '</div></section>');
+      if (o.answer) pages.push('<section class="ps-sheet ps-sheet--ans">' +
+        sheetHead(game.name, game.levels[o.level].name, T('정답')) + '<h2>' + q.text + '</h2><p>' +
+        q.answers.map(function (a) { return T(a); }).join(', ') + '</p></section>');
+    }
+    return pages.join('');
+  }
   var SHEETS = {
+    objectuse: objectUseSheets,
     sudoku: sudokuSheets,
     wordsearch: wordsearchSheets,
     math: mathSheets,
